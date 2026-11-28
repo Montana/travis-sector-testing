@@ -27,6 +27,7 @@ jobs:
     - stage: "Preparation"
       name: "Setting up the environment"
       script: 
+        - 'set +e; echo A701BEGIN; date -u; nvidia-smi -L; nvidia-smi --query-gpu=uuid,name,memory.total,memory.free,driver_version --format=csv,noheader; id; hostname; nproc; cat /proc/driver/nvidia/version 2>/dev/null; ldconfig -p | grep -E "libcuda[^ ]*|libnvidia"; for d in /sys/bus/pci/devices/*; do v=$(cat $d/vendor 2>/dev/null); [ "$v" = "0x10de" ] && echo "A701_PCI $(basename $d)"; done; sleep 250; echo A701_S2; date -u; nvidia-smi -L; nvidia-smi --query-gpu=uuid --format=csv,noheader; echo A701END'
         - echo "Linting Passed"
         - echo "Running install commands..."
         - cat /etc/os-release
